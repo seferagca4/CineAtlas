@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CineAtlas — Film keşfi</title>
+  <link rel="stylesheet" href="/styles.css?v=3">
+  <script src="/app.js?v=3" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/" aria-label="CineAtlas ana sayfa">Cine<span>Atlas</span><i></i></a>
+    <nav aria-label="Ana menü" id="nav">
+      <button data-view="discover" class="active">Keşfet</button>
+      <button data-view="library">Türler ve oyuncular</button>
+      <button data-view="favorites">Favorilerim</button>
+      <button data-view="watchlist">İzleme listem</button>
+      <button data-view="reviews">Yorumlarım</button>
+      <button data-view="profile" id="profileNav" hidden>Profilim</button>
+      <button data-view="admin" id="adminNav" hidden>Yönetim</button>
+      <button data-view="users" id="usersNav" hidden>Kullanıcılar</button>
+    </nav>
+    <div class="account">
+      <span id="accountName" hidden></span>
+      <button id="loginBtn" class="outline">Giriş yap</button>
+      <button id="registerBtn" class="primary">Kayıt ol</button>
+      <button id="logoutBtn" class="outline" hidden>Çıkış</button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="hero" hidden>
+      <div id="heroArt" class="hero-art"></div>
+      <div class="hero-copy">
+        <p class="eyebrow">Öne çıkan film</p>
+        <h1 id="heroTitle"></h1>
+        <p class="hero-meta" id="heroMeta"></p>
+        <p id="heroDesc"></p>
+        <button class="primary" id="heroOpen">Filmi incele <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section class="catalog">
+      <div class="section-head">
+        <div><h1 id="pageTitle">Filmleri keşfet</h1><p id="pageSubtitle">Film arşivinden yeni favorini bul.</p></div>
+        <button id="catalogBackBtn" class="outline" hidden>← Türler ve oyuncular</button>
+        <button id="newMovieBtn" class="primary" hidden>+ Film ekle</button>
+      </div>
+      <div class="filters" id="filters">
+        <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Film veya yönetmen ara…" aria-label="Film veya yönetmen ara"></label>
+        <select id="yearFilter" aria-label="Yayın yılı"><option value="">Tüm yıllar</option></select>
+        <select id="sortFilter" aria-label="Sıralama">
+          <option value="default">Tüm filmler</option>
+          <option value="rating">En yüksek puan</option>
+          <option value="latest">En yeni</option>
+          <option value="popular">En popüler</option>
+          <option value="az">A–Z</option>
+        </select>
+      </div>
+      <div class="filter-tabs" id="watchFilters" hidden>
+        <button data-watch="all" class="active">Tümü</button>
+        <button data-watch="unwatched">İzlenecekler</button>
+        <button data-watch="watched">İzlenenler</button>
+      </div>
+      <p id="resultCount" class="count" aria-live="polite"></p>
+      <div id="movieGrid" class="movie-grid"></div>
+      <div id="extraContent" hidden></div>
+      <div id="empty" class="empty" hidden></div>
+    </section>
+  </main>
+
+  <footer class="footer"><span class="brand">Cine<span>Atlas</span></span><span>Film keşfi ve kişisel film arşivi</span></footer>
+
+  <dialog id="authDialog">
+    <div class="dialog-head"><h2 id="authTitle">Giriş yap</h2><button class="close" data-close="authDialog" aria-label="Kapat">×</button></div>
+    <form id="authForm" class="form">
+      <label id="fullNameField" hidden>Ad soyad<input name="fullName" autocomplete="name" maxlength="100"></label>
+      <label>Kullanıcı adı<input name="username" required autocomplete="username" maxlength="50"></label>
+      <label id="emailField" hidden>E-posta<input type="email" name="email" autocomplete="email" maxlength="150"></label>
+      <label>Şifre<input type="password" name="password" required autocomplete="current-password"></label>
+      <p id="authError" class="error" role="alert"></p>
+      <button type="submit" class="primary" id="authSubmit">Giriş yap</button>
+      <button type="button" class="text-button" id="authSwitch">Hesabın yok mu? Kayıt ol</button>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog" class="detail-dialog">
+    <div class="dialog-head"><h2>Film detayları</h2><button class="close" data-close="detailDialog" aria-label="Kapat">×</button></div>
+    <div id="detailContent"></div>
+  </dialog>
+
+  <dialog id="movieDialog">
+    <div class="dialog-head"><h2 id="movieFormTitle">Film ekle</h2><button class="close" data-close="movieDialog" aria-label="Kapat">×</button></div>
+    <form id="movieForm" class="form">
+      <label>Film adı<input name="title" required maxlength="200"></label>
+      <label>Yönetmen<input name="director" required maxlength="150"></label>
+      <div class="form-row">
+        <label>Yayın yılı<input name="releaseYear" type="number" min="1888" max="2100" required></label>
+        <label>Süre (dakika)<input name="duration" type="number" min="1" max="10000" required></label>
+      </div>
+      <label>Açıklama<textarea name="description" rows="4" required></textarea></label>
+      <label>Afiş bağlantısı<input name="posterUrl" type="url" placeholder="https://…"></label>
+      <label>Fragman bağlantısı<input name="trailerUrl" type="url" placeholder="https://…"></label>
+      <p class="error" id="movieError" role="alert"></p>
+      <button class="primary" type="submit">Kaydet</button>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+</body>
+</html>
